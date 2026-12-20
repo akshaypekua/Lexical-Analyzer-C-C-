@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token Lab: C and C++ lexical analyzer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Token Lab</h1>
+<p class="lead">Type some C or C++ code and see how a compiler’s first step, the lexer, chops it into tokens. Nothing to install and nothing is sent anywhere.</p>
+
+<section class="panel" aria-labelledby="try">
+<h2 id="try">Try it</h2>
+<div class="bar">
+<div class="seg" role="group" aria-label="Language">
+<button id="bc" aria-pressed="true">C</button><button id="bp" aria-pressed="false">C++</button>
+</div>
+<label>Example: <select id="ex"></select></label>
+<button class="btn" id="clr">Clear</button>
+</div>
+<div class="grid">
+<div><label for="src"><b>Your code</b></label><textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+<div><b id="vl">Colored by token type</b><pre class="view" id="view" aria-labelledby="vl"></pre></div>
+</div>
+<p style="margin-top:12px"><b>Token types found.</b> Tap a type to show only those tokens.</p>
+<div class="chips" id="chips"></div>
+<div class="explain" id="exp" aria-live="polite">Tap any colored piece of code, or a row in the table, to learn what it is.</div>
+<div class="tw"><table><thead><tr><th>#</th><th>Lexeme</th><th>Token type</th><th>Line:Col</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="sum" style="margin-top:10px;color:var(--mute)"></p>
+</section>
+
+<section class="panel" aria-labelledby="what">
+<h2 id="what">What is lexical analysis?</h2>
+<p>Before a compiler understands your program, it reads it as a long stream of characters. Lexical analysis turns that stream into small labeled pieces. A piece of text is a <b>lexeme</b>. The lexeme plus its label is a <b>token</b>.</p>
+<div class="steps">
+<div class="step"><b>1. Read characters</b><span class="mono">int x = 5;</span></div>
+<div class="step"><b>2. Group into lexemes</b><span class="mono">int | x | = | 5 | ;</span></div>
+<div class="step"><b>3. Label each one</b>keyword, identifier, operator, number, punctuation</div>
+</div>
+<p style="margin-top:12px">Spaces, tabs and new lines only separate tokens, so the lexer skips them. Comments are shown here so you can see them, but a real compiler throws them away.</p>
+<details><summary>Why does this lexer say “error”?</summary>
+<p>An error token means the lexer found something that cannot start any valid token, such as a stray <span class="mono">@</span>, or a string that is never closed. Real compilers report these too.</p></details>
+<details><summary>Differences between C and C++ here</summary>
+<p>C++ has more keywords (<span class="mono">class</span>, <span class="mono">namespace</span>, <span class="mono">nullptr</span>, <span class="mono">true</span>) and extra operators (<span class="mono">::</span>, <span class="mono">&lt;=&gt;</span>, <span class="mono">.*</span>). It also allows raw strings like <span class="mono">R"(text)"</span> and digit separators like <span class="mono">1'000'000</span>. Switch the language above and watch the same word change type.</p></details>
+</section>
+<footer>This is a learning tool. It follows the main rules of C and C++ tokens but does not replace a real compiler.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
